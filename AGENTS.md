@@ -22,7 +22,8 @@
   compatibility:
   - `liquid.go` — custom filters (`excerpt`, `titlecase`, `expand_urls`, date
     formats, …) and tags (`include`, `include_array`, `img`, `codeblock`)
-  - `markdown.go` — goldmark converter (raw HTML enabled)
+  - `markdown.go`: goldmark converter (raw HTML, tables, heading ids). Code
+    braces become HTML entities, so Liquid does not run code samples
   - `tags_code.go` — Chroma syntax-highlighted `{% codeblock %}` output
   - `tags_img.go` — Octopress `{% img %}` tag
 - `pkg/site/` — the build pipeline:

@@ -97,6 +97,25 @@ hanga deploy [flags]
 
 ---
 
+## Markdown
+
+Markdown posts and pages support:
+
+- **Tables.** Liquid works in cells. Write a filter's pipe as `\|`. A plain one splits the cell and can stop the build:
+
+  ```markdown
+  | Page                      |
+  | ------------------------- |
+  | {{ page.title \| upcase }} |
+  ```
+
+- **Heading links.** Every heading gets an id, so `## Get started` is linked as `#get-started`. Repeats get `-1`, `-2` and so on.
+- **Literal code.** Liquid inside fenced blocks, indented blocks and inline code is shown, not run. This includes `{% raw %}` tags written there. Liquid outside code still runs.
+
+The home page (`index.md` at the root of `source/`) is not converted from Markdown, so none of this applies to it.
+
+---
+
 ## Configuration
 
 Hanga looks for `config.yml` in the root directory by default. If not found, it seamlessly falls back to Jekyll's default `_config.yml`.
